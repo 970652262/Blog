@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Highlight.js theme (github style) */
+@import "highlight.js/styles/github.css";
+
+/* 自定义基础样式扩展 */
+body {
+  @apply antialiased bg-gradient-to-br from-gray-50 via-white to-gray-100 text-gray-900 dark:from-[#0d1117] dark:via-[#0b0f14] dark:to-[#090d11] dark:text-gray-100;
+  background-attachment: fixed;
+  position: relative;
+}
+a {
+  @apply text-brand-500 dark:text-brand-300;
+}
+input,
+textarea {
+  @apply w-full rounded border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring focus:ring-brand-500/30;
+}
+button {
+  @apply inline-flex items-center justify-center rounded bg-brand-500 px-4 py-2 text-white text-sm font-medium shadow-sm hover:bg-brand-500/90 disabled:opacity-50 disabled:cursor-not-allowed dark:shadow-none dark:bg-brand-500 dark:hover:bg-brand-500/90;
+}
+form {
+  @apply flex flex-col gap-3;
+}
+h1,
+h2,
+h3 {
+  @apply font-semibold text-gray-800 dark:text-gray-100;
+}
+pre {
+  @apply overflow-x-auto rounded bg-gray-900 p-3 text-xs text-gray-100 dark:bg-[#1e2630] dark:text-gray-100;
+}
+
+/* Card / surface helper */
+.surface {
+  @apply rounded border border-gray-200 bg-white/80 backdrop-blur shadow-sm dark:border-gray-700 dark:bg-gray-800/60 dark:shadow-lg;
+}
+
+/* Glass & gradient helpers */
+.glass {
+  @apply bg-white/60 dark:bg-neutral-800/40 backdrop-blur-xs border border-white/40 dark:border-neutral-700/40 shadow-glass rounded-xl relative overflow-hidden;
+}
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+      circle at 20% 20%,
+      rgba(255, 255, 255, 0.5),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 80% 70%,
+      rgba(255, 255, 255, 0.3),
+      transparent 55%
+    );
+  mix-blend-mode: overlay;
+}
+
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    #0c61e2,
+    #8ac3ff 40%,
+    #3d99f5 70%,
+    #0849b4
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Noise layer */
+.noise-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence baseFrequency='0.6' numOctaves='3' stitchTiles='stitch'/%3E%3C/fi lter%3E%3Crect width='60' height='60' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Button variants */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring focus-visible:ring-brand-500/40 disabled:opacity-50 disabled:cursor-not-allowed select-none;
+}
+.btn-primary {
+  @apply bg-brand-600 text-white hover:bg-brand-500 active:bg-brand-600/90 shadow-sm;
+}
+.btn-secondary {
+  @apply bg-neutral-200 text-neutral-800 hover:bg-neutral-300 dark:bg-neutral-700 dark:text-neutral-100 dark:hover:bg-neutral-600;
+}
+.btn-ghost {
+  @apply bg-transparent text-neutral-700 hover:bg-neutral-200/60 dark:text-neutral-200 dark:hover:bg-neutral-700/50;
+}
+.btn-outline {
+  @apply border border-neutral-300 text-neutral-700 hover:bg-white dark:border-neutral-600 dark:text-neutral-100 dark:hover:bg-neutral-700;
+}
+
+/* Nav link animation */
+.nav-link {
+  @apply relative font-medium text-neutral-700 dark:text-neutral-200 px-2 py-1 rounded-md transition-colors;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, #0c61e2, #8ac3ff);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Utility for subtle fade-in */
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* Prose dark adjustments */
+.prose {
+  @apply dark:prose-invert;
+}
